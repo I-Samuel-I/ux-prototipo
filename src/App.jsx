@@ -17,7 +17,7 @@ import About from './pages/About';
 const titles={'/':'seu próximo passo começa aqui','/painel':'Visão geral','/vagas':'Buscar vagas','/fontes':'Fontes de vagas','/candidaturas':'Minhas candidaturas','/candidaturas/nova':'Nova candidatura','/agenda':'Minha agenda','/historico':'Meu histórico','/perfil':'Meu perfil','/sobre':'A pesquisa e o protótipo','/entrar':'Entre no seu espaço','/cadastro':'Crie seu espaço','/recuperar-senha':'Recuperar senha','/primeiros-passos':'Primeiros passos'};
 export default function App(){
   const {path}=useApp();const route=path.split('?')[0].replace(/\/$/,'')||'/';
-  useEffect(()=>{document.title=`elo — ${titles[route]||'Sua candidatura'}`;},[route]);
+  useEffect(()=>{document.title=`sigo — ${titles[route]||'Sua candidatura'}`;},[route]);
   let page;let publicPage=false;
   if(route==='/'){page=<Landing/>;publicPage=true;}
   else if(['/entrar','/cadastro','/recuperar-senha','/primeiros-passos'].includes(route)){page=<Account mode={{'/entrar':'login','/cadastro':'register','/recuperar-senha':'forgot','/primeiros-passos':'onboarding'}[route]} key={route}/>;publicPage=true;}

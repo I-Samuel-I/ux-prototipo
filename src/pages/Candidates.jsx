@@ -7,7 +7,7 @@ import {STAGES,SOURCES,isActive,formatDate,stageClass} from '../data';
 function exportCSV(jobs,notify){
   const cell=value=>{let text=String(value??'');if(/^[=+\-@]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};
   const content=[['Empresa','Vaga','Etapa','Origem','Data','Modalidade','Remuneração'],...jobs.map(j=>[j.company,j.role,j.stage,j.source,j.date,j.modality,j.salary])].map(row=>row.map(cell).join(';')).join('\r\n');
-  const url=URL.createObjectURL(new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8;'}));const anchor=document.createElement('a');anchor.href=url;anchor.download='minhas-candidaturas-elo.csv';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Sua lista foi exportada em CSV.');
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8;'}));const anchor=document.createElement('a');anchor.href=url;anchor.download='minhas-candidaturas-sigo.csv';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Sua lista foi exportada em CSV.');
 }
 export default function Candidates({archived=false}){
   const {jobs,updateJob,notify,path}=useApp();

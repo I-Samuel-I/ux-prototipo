@@ -1,6 +1,12 @@
-# elo — protótipo UX
+# sigo — protótipo UX
 
 Protótipo navegável de um organizador de candidaturas, baseado nos materiais da Equipe Fluxo Noturno. Interface em português com apresentação em scrollytelling, grids assimétricos e versão responsiva.
+
+## Marca
+
+**sigo** combina acompanhamento de candidaturas com a ideia de seguir em frente. O símbolo desenha um caminho em forma de “s”, com um ponto marcando a próxima etapa. A identidade mantém o roxo `#6a4ee9`, o verde `#dfff94` e a fonte Satoshi. Assinatura: “Cada etapa, um novo caminho.”
+
+Arquivos em [`public/brand`](public/brand): [logo SVG](public/brand/sigo-logo.svg), [versão para fundos escuros](public/brand/sigo-logo-clara.svg), [símbolo](public/brand/sigo-simbolo.svg), [PNG transparente](public/brand/sigo-logo.png) e [apresentação](public/brand/sigo-apresentacao.png). As letras dos SVGs estão convertidas em contornos e dispensam a instalação da fonte.
 
 ## Rodar localmente
 
@@ -38,7 +44,7 @@ O arquivo `vercel.json` configura o retorno ao `index.html` ao acessar diretamen
 | `/primeiros-passos` | Objetivos iniciais |
 | `/painel` | Visão geral das candidaturas e compromissos |
 | `/vagas` | Busca centralizada de vagas externas, filtros, detalhes e confirmação de inscrição |
-| `/fontes` | Fontes do elo, fontes opcionais da comunidade e importação de pacotes de vagas |
+| `/fontes` | Fontes do sigo, fontes opcionais da comunidade e importação de pacotes de vagas |
 | `/candidaturas` | Busca, filtros, lista, quadro e exportação CSV |
 | `/candidaturas/nova` | Registro de candidatura |
 | `/candidaturas/:id` | Informações, etapas, contatos, notas e histórico |
@@ -53,8 +59,8 @@ Fluxo sugerido: buscar uma vaga → consultar os detalhes → abrir o anúncio e
 ## Busca e fontes de vagas
 
 - A busca reúne uma seleção pré-cadastrada de links reais de vagas do LinkedIn, InfoJobs/Pandapé e Gupy. Resumos e links estão em `src/opportunities.js`, com data da curadoria. Não são resultados em tempo real; confirme os dados e a disponibilidade no anúncio original.
-- As fontes do elo começam ativas. A opção **Incluir fontes da comunidade** habilita o catálogo adicional de ProgramaThor e GitHub/Backend BR. Cada fonte também pode ser ativada ou desativada individualmente em **Fontes de vagas**.
-- Título e botão de origem abrem a vaga externa em outra aba. **Ver detalhes** apresenta o resumo dentro do elo. Apenas **Já me inscrevi** registra a candidatura, na etapa **Enviada**, com empresa, cargo, origem e link preenchidos. Abrir o anúncio não significa se candidatar.
+- As fontes do sigo começam ativas. A opção **Incluir fontes da comunidade** habilita o catálogo adicional de ProgramaThor e GitHub/Backend BR. Cada fonte também pode ser ativada ou desativada individualmente em **Fontes de vagas**.
+- Título e botão de origem abrem a vaga externa em outra aba. **Ver detalhes** apresenta o resumo dentro do sigo. Apenas **Já me inscrevi** registra a candidatura, na etapa **Enviada**, com empresa, cargo, origem e link preenchidos. Abrir o anúncio não significa se candidatar.
 - O registro evita duplicidade pelo identificador da oportunidade ou pelo link, desconsiderando parâmetros de rastreamento. Desativar fontes não apaga candidaturas nem modifica suas etapas.
 - **Adicionar fonte** importa um pacote JSON de dados por link HTTPS ou arquivo, com prévia e validação antes de adicioná-lo. A importação por link depende de o servidor da fonte permitir a leitura pelo navegador; a opção Arquivo é a alternativa. O exemplo está em `public/fontes-exemplo.json`. Formato: `version: 1`, `name`, `url` HTTPS e `jobs` (1 a 100 vagas). Cada vaga precisa de `role`, `company`, `url` HTTPS e `description`; localização, modelo, área, tecnologias, requisitos, nível, contrato e remuneração são opcionais. Limite de 200 KB por pacote. Nenhum código do pacote é executado.
 - Pacotes importados são fontes da comunidade e respeitam a mesma opção de habilitação. Importação, seleção de fontes e inscrições persistem apenas no navegador. A demonstração não possui publicação, votação ou aprovação pública de fontes.
@@ -64,6 +70,7 @@ Verificação automatizada: `npm test` cobre busca, habilitação de fontes, imp
 ## Escopo
 
 - Apenas frontend: React e Vite; ícones SVG da biblioteca pessoal de Samuel Gomes.
+- Rolagem com inércia via Lenis apenas na apresentação. O menu usa a mesma suavização; o toque mantém a rolagem nativa e a preferência por movimento reduzido desativa o efeito. A instância é destruída ao sair da landing page.
 - As candidaturas e contatos iniciais são fictícios. A busca de oportunidades contém links externos reais, com resumos de curadoria.
 - Candidaturas, agenda, perfil, fontes importadas e preferências de busca persistem no `localStorage` deste navegador.
 - Login, cadastro e recuperação são simulados. Senhas não são armazenadas ou transmitidas.

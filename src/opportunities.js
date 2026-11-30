@@ -4,7 +4,7 @@ export const CATALOG_UPDATED_AT = '2026-11-30';
 export const DEFAULT_DISCOVERY = {communityEnabled:false,disabledSourceIds:[]};
 
 export const JOB_SOURCES = [
-  {id:'linkedin',name:'LinkedIn',kind:'elo',url:'https://www.linkedin.com/jobs/',description:'Vagas de empresas e recrutadores, reunidas na seleção do elo.',initials:'in'},
+  {id:'linkedin',name:'LinkedIn',kind:'elo',url:'https://www.linkedin.com/jobs/',description:'Vagas de empresas e recrutadores, reunidas na seleção do sigo.',initials:'in'},
   {id:'infojobs',name:'InfoJobs',kind:'elo',url:'https://www.infojobs.com.br/',description:'Oportunidades do InfoJobs e páginas de candidatura do Pandapé.',initials:'ij'},
   {id:'gupy',name:'Gupy',kind:'elo',url:'https://portal.gupy.io/',description:'Vagas publicadas nas páginas de carreira das empresas.',initials:'g'},
   {id:'programathor',name:'ProgramaThor',kind:'community',url:'https://programathor.com.br/jobs',description:'Uma fonte adicional para quem busca oportunidades em desenvolvimento.',initials:'pt'},
@@ -59,7 +59,7 @@ export function registerOpportunity(jobs,opportunity,sourceName,date,id) {
 export function parseSourcePackage(input,id) {
   const value=typeof input==='string'?JSON.parse(input):input;
   const text=(field,label,max=200)=>{if(typeof field!=='string'||!field.trim()||field.length>max)throw new Error(`${label}: informe um texto de até ${max} caracteres.`);return field.trim();};
-  if(!value||value.version!==1)throw new Error('Este pacote precisa usar a versão 1 do formato elo.');
+  if(!value||value.version!==1)throw new Error('Este pacote precisa usar a versão 1 do formato sigo.');
   const name=text(value.name,'Nome da fonte',60),url=safeExternalURL(value.url);
   if(!url)throw new Error('O endereço da fonte precisa ser um link HTTPS válido.');
   if(!Array.isArray(value.jobs)||value.jobs.length<1||value.jobs.length>100)throw new Error('O pacote precisa conter entre 1 e 100 vagas.');

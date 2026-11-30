@@ -13,7 +13,7 @@ const goals = [
 const copy = {
   login: { kicker: 'QUE BOM TER VOCÊ AQUI', title: 'Vamos ao seu', italic: 'próximo passo?', description: 'Entre para explorar suas candidaturas e o que vem pela frente.' },
   register: { kicker: 'UM NOVO COMEÇO', title: 'Sua busca merece', italic: 'mais leveza.', description: 'Crie seu perfil de demonstração. É rápido e você já pode começar a organizar.' },
-  forgot: { kicker: 'SEM COMPLICAÇÃO', title: 'Um passo para', italic: 'recomeçar.', description: 'Veja como seria a recuperação de acesso na experiência elo.' },
+  forgot: { kicker: 'SEM COMPLICAÇÃO', title: 'Um passo para', italic: 'recomeçar.', description: 'Veja como seria a recuperação de acesso na experiência sigo.' },
   onboarding: { kicker: 'DO SEU JEITO', title: 'O que você quer', italic: 'descomplicar?', description: 'Escolha o que faz sentido para o seu momento. Você pode marcar mais de uma opção.' },
 };
 
@@ -41,10 +41,10 @@ export default function Account({ mode = 'login' }) {
     }
     setProfile((current) => ({ ...current, ...(name.trim() ? { name: name.trim() } : {}), email: email.trim() }));
     if (mode === 'register') {
-      notify('Perfil demonstrativo criado. Vamos deixar o elo com a sua cara?');
+      notify('Perfil demonstrativo criado. Vamos deixar o sigo com a sua cara?');
       navigate('/primeiros-passos');
     } else {
-      notify('Você entrou na demonstração do elo.');
+      notify('Você entrou na demonstração do sigo.');
       navigate('/painel');
     }
   }
@@ -57,11 +57,11 @@ export default function Account({ mode = 'login' }) {
 
   return (
     <main className="ac-page">
-      <aside className="ac-story" aria-label="Bem-vindo ao elo">
+      <aside className="ac-story" aria-label="Bem-vindo ao sigo">
         <div className="ac-brand"><Brand light /></div>
         <div className="ac-story-copy">
           <span className="ac-overline">SUA CARREIRA EM MOVIMENTO</span>
-          <h1>Entre uma <br />oportunidade<br />e outra, <em>elo.</em></h1>
+          <h1>Com o Sigo,<br />sua busca<br /><em>ganha rumo.</em></h1>
           <p>Menos abas abertas.<br />Mais espaço para o que vem a seguir.</p>
         </div>
         <div className="ac-art" aria-hidden="true">
@@ -78,7 +78,7 @@ export default function Account({ mode = 'login' }) {
       </aside>
 
       <section className="ac-form-panel">
-        <div className="ac-top-nav"><Link to="/">Conheça o elo</Link><span>PROTÓTIPO INTERATIVO</span></div>
+        <div className="ac-top-nav"><Link to="/">Conheça o sigo</Link><span>PROTÓTIPO INTERATIVO</span></div>
         <div className={`ac-form-wrap ${mode === 'onboarding' ? 'ac-onboarding' : ''}`}>
           <span className="ac-kicker">{content.kicker}</span>
           <h2>{content.title}<br /><em>{content.italic}</em></h2>
@@ -116,14 +116,14 @@ export default function Account({ mode = 'login' }) {
                 </div>
               )}
               {mode === 'register' && <label className="ac-consent"><input type="checkbox" required /><span>Entendi que este é um protótipo e que meus dados ficam somente neste navegador.</span></label>}
-              <button className="ac-primary" type="submit">{mode === 'register' ? 'Criar meu perfil' : mode === 'forgot' ? 'Simular recuperação' : 'Entrar no elo'}</button>
+              <button className="ac-primary" type="submit">{mode === 'register' ? 'Criar meu perfil' : mode === 'forgot' ? 'Simular recuperação' : 'Entrar no sigo'}</button>
               {mode !== 'forgot' && <><div className="ac-divider"><span />ou comece por aqui<span /></div><Link to="/painel" className="ac-secondary"><Compass size={18} /> Explorar demonstração</Link></>}
               <p className="ac-switch">{mode === 'register' ? <>Já tem um perfil? <Link to="/entrar">Entre aqui</Link></> : mode === 'forgot' ? <Link to="/entrar">Voltar para entrar</Link> : <>Primeira vez por aqui? <Link to="/cadastro">Crie seu perfil</Link></>}</p>
             </form>
           )}
           <div className="ac-privacy"><ShieldCheck size={17} /><p>Experiência demonstrativa. Não use sua senha real. Nenhuma autenticação ou envio de e-mail é realizado.</p></div>
         </div>
-        <footer className="ac-form-footer"><span>elo © 2026</span><Link to="/sobre">Sobre o projeto</Link></footer>
+        <footer className="ac-form-footer"><span>sigo © 2026</span><Link to="/sobre">Sobre o projeto</Link></footer>
       </section>
     </main>
   );

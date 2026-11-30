@@ -1,10 +1,19 @@
 import React, {useEffect,useRef,useState} from 'react';
 import {Link,useApp} from '../context';
 import {stageClass,uid,localDate} from '../data';
-import {X, CalendarDays, Check, Link2, Inbox} from './icons';
+import {X, CalendarDays, Check, Inbox} from './icons';
 
 export function Brand({light=false,compact=false}) {
-  return <Link to="/" className={`brand ${light?'brand-light':''}`} aria-label="elo, página inicial"><span className="brand-symbol"><Link2 strokeWidth={3}/></span>{!compact&&<span>elo<span className="brand-period">.</span></span>}</Link>;
+  return <Link to="/" className={`brand ${light?'brand-light':''}`} aria-label="sigo, página inicial">
+    <span className="brand-symbol" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none" focusable="false">
+        <rect className="brand-tile" width="48" height="48" rx="15"/>
+        <path className="brand-route" d="M32 11H21a6.5 6.5 0 0 0 0 13h6a6.5 6.5 0 0 1 0 13H16" strokeWidth="6.5" strokeLinecap="round"/>
+        <circle className="brand-destination" cx="32" cy="11" r="3.25"/>
+      </svg>
+    </span>
+    {!compact&&<span className="brand-wordmark" aria-hidden="true">sigo</span>}
+  </Link>;
 }
 export function PageHeading({eyebrow,title,description,children}) {
   return <div className="page-heading"><div>{eyebrow&&<p className="eyebrow">{eyebrow}</p>}<h1>{title}</h1>{description&&<p className="page-description">{description}</p>}</div>{children&&<div className="heading-actions">{children}</div>}</div>;
