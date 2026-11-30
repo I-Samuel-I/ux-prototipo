@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Seleção de desenvolvimento web",
+  "url": "https://programathor.com.br/jobs",
+  "description": "Exemplo de pacote de links para adicionar uma fonte ao elo.",
+  "jobs": [
+    {
+      "role": "Desenvolvedor(a) Full Stack Júnior",
+      "company": "Metadados Assessorias e Sistemas",
+      "url": "https://programathor.com.br/jobs/17752-desenvolvedor-a-full-stack-jr",
+      "location": "Brasil",
+      "mode": "Remoto",
+      "level": "Júnior",
+      "contract": "CLT",
+      "salary": "Até R$ 5.000",
+      "description": "Desenvolvimento de soluções para recursos humanos com Ruby, React e PostgreSQL.",
+      "tags": ["Ruby", "React", "PostgreSQL"],
+      "requirements": ["Consulte os requisitos e a disponibilidade no anúncio original."]
+    }
+  ]
+}

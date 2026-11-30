@@ -6,13 +6,15 @@ import Landing from './pages/Landing';
 import Account from './pages/Account';
 import Dashboard from './pages/Dashboard';
 import Candidates from './pages/Candidates';
+import Vacancies from './pages/Vacancies';
+import Sources from './pages/Sources';
 import JobForm from './pages/JobForm';
 import JobDetail from './pages/JobDetail';
 import Agenda from './pages/Agenda';
 import Profile from './pages/Profile';
 import About from './pages/About';
 
-const titles={'/':'seu próximo passo começa aqui','/painel':'Visão geral','/candidaturas':'Minhas candidaturas','/candidaturas/nova':'Nova candidatura','/agenda':'Minha agenda','/historico':'Meu histórico','/perfil':'Meu perfil','/sobre':'A pesquisa e o protótipo','/entrar':'Entre no seu espaço','/cadastro':'Crie seu espaço','/recuperar-senha':'Recuperar senha','/primeiros-passos':'Primeiros passos'};
+const titles={'/':'seu próximo passo começa aqui','/painel':'Visão geral','/vagas':'Buscar vagas','/fontes':'Fontes de vagas','/candidaturas':'Minhas candidaturas','/candidaturas/nova':'Nova candidatura','/agenda':'Minha agenda','/historico':'Meu histórico','/perfil':'Meu perfil','/sobre':'A pesquisa e o protótipo','/entrar':'Entre no seu espaço','/cadastro':'Crie seu espaço','/recuperar-senha':'Recuperar senha','/primeiros-passos':'Primeiros passos'};
 export default function App(){
   const {path}=useApp();const route=path.split('?')[0].replace(/\/$/,'')||'/';
   useEffect(()=>{document.title=`elo — ${titles[route]||'Sua candidatura'}`;},[route]);
@@ -20,6 +22,8 @@ export default function App(){
   if(route==='/'){page=<Landing/>;publicPage=true;}
   else if(['/entrar','/cadastro','/recuperar-senha','/primeiros-passos'].includes(route)){page=<Account mode={{'/entrar':'login','/cadastro':'register','/recuperar-senha':'forgot','/primeiros-passos':'onboarding'}[route]} key={route}/>;publicPage=true;}
   else if(route==='/painel')page=<Dashboard/>;
+  else if(route==='/vagas')page=<Vacancies/>;
+  else if(route==='/fontes')page=<Sources/>;
   else if(route==='/candidaturas')page=<Candidates key={path}/>;
   else if(route==='/candidaturas/nova')page=<JobForm/>;
   else if(/^\/candidaturas\/[^/]+\/editar$/.test(route))page=<JobForm id={route.split('/')[2]} key={route}/>;

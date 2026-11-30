@@ -37,6 +37,8 @@ O arquivo `vercel.json` configura o retorno ao `index.html` ao acessar diretamen
 | `/recuperar-senha` | Simulação de recuperação |
 | `/primeiros-passos` | Objetivos iniciais |
 | `/painel` | Visão geral das candidaturas e compromissos |
+| `/vagas` | Busca centralizada de vagas externas, filtros, detalhes e confirmação de inscrição |
+| `/fontes` | Fontes do elo, fontes opcionais da comunidade e importação de pacotes de vagas |
 | `/candidaturas` | Busca, filtros, lista, quadro e exportação CSV |
 | `/candidaturas/nova` | Registro de candidatura |
 | `/candidaturas/:id` | Informações, etapas, contatos, notas e histórico |
@@ -46,17 +48,28 @@ O arquivo `vercel.json` configura o retorno ao `index.html` ao acessar diretamen
 | `/perfil` | Perfil, preferências e restauração dos exemplos |
 | `/sobre` | Pesquisa, persona, mapa de empatia e mapa navegável das telas |
 
-Fluxo sugerido: abrir a demonstração → adicionar uma candidatura → atualizar a etapa → adicionar um compromisso → consultar a agenda → encerrar a candidatura → consultar e reabrir pelo histórico.
+Fluxo sugerido: buscar uma vaga → consultar os detalhes → abrir o anúncio externo → voltar e marcar **Já me inscrevi** → acompanhar a candidatura → atualizar a etapa → adicionar um compromisso → consultar a agenda.
+
+## Busca e fontes de vagas
+
+- A busca reúne uma seleção pré-cadastrada de links reais de vagas do LinkedIn, InfoJobs/Pandapé e Gupy. Resumos e links estão em `src/opportunities.js`, com data da curadoria. Não são resultados em tempo real; confirme os dados e a disponibilidade no anúncio original.
+- As fontes do elo começam ativas. A opção **Incluir fontes da comunidade** habilita o catálogo adicional de ProgramaThor e GitHub/Backend BR. Cada fonte também pode ser ativada ou desativada individualmente em **Fontes de vagas**.
+- Título e botão de origem abrem a vaga externa em outra aba. **Ver detalhes** apresenta o resumo dentro do elo. Apenas **Já me inscrevi** registra a candidatura, na etapa **Enviada**, com empresa, cargo, origem e link preenchidos. Abrir o anúncio não significa se candidatar.
+- O registro evita duplicidade pelo identificador da oportunidade ou pelo link, desconsiderando parâmetros de rastreamento. Desativar fontes não apaga candidaturas nem modifica suas etapas.
+- **Adicionar fonte** importa um pacote JSON de dados por link HTTPS ou arquivo, com prévia e validação antes de adicioná-lo. A importação por link depende de o servidor da fonte permitir a leitura pelo navegador; a opção Arquivo é a alternativa. O exemplo está em `public/fontes-exemplo.json`. Formato: `version: 1`, `name`, `url` HTTPS e `jobs` (1 a 100 vagas). Cada vaga precisa de `role`, `company`, `url` HTTPS e `description`; localização, modelo, área, tecnologias, requisitos, nível, contrato e remuneração são opcionais. Limite de 200 KB por pacote. Nenhum código do pacote é executado.
+- Pacotes importados são fontes da comunidade e respeitam a mesma opção de habilitação. Importação, seleção de fontes e inscrições persistem apenas no navegador. A demonstração não possui publicação, votação ou aprovação pública de fontes.
+
+Verificação automatizada: `npm test` cobre busca, habilitação de fontes, importação de pacotes, proteção contra duplicidade, persistência dos dados e renderização das rotas.
 
 ## Escopo
 
 - Apenas frontend: React e Vite; ícones SVG da biblioteca pessoal de Samuel Gomes.
-- Os exemplos de empresas, vagas e contatos são fictícios.
-- Candidaturas, agenda e perfil persistem no `localStorage` deste navegador.
+- As candidaturas e contatos iniciais são fictícios. A busca de oportunidades contém links externos reais, com resumos de curadoria.
+- Candidaturas, agenda, perfil, fontes importadas e preferências de busca persistem no `localStorage` deste navegador.
 - Login, cadastro e recuperação são simulados. Senhas não são armazenadas ou transmitidas.
-- Não existem integrações automáticas com plataformas de emprego, autenticação real ou envio de e-mails/notificações.
+- Não existem coleta automática de vagas, sincronização de inscrições com plataformas de emprego, autenticação real ou envio de e-mails/notificações.
 - A preferência de lembretes controla o destaque interno e sua janela de antecedência.
-- A opção **Restaurar demonstração** em Perfil substitui os registros locais pelos exemplos iniciais, após confirmação.
+- A opção **Restaurar demonstração** em Perfil substitui os registros locais pelos exemplos iniciais e restaura as fontes, removendo pacotes importados, após confirmação.
 - Fonte Satoshi variável, normal e itálico, copiada diretamente de `taitatto/src/assets/fonts`, incluída localmente e aplicada como família principal. A versão normal possui preload. Família distribuída pela [Fontshare](https://www.fontshare.com/fonts/satoshi).
 - Ícones originais da [biblioteca pessoal de Samuel Gomes](https://lib-icons-samuel.vercel.app/), incluídos localmente. O mapeamento dos componentes para os SVGs está em `src/assets/icons/README.md`.
 
