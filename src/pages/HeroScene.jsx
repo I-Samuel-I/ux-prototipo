@@ -3,7 +3,7 @@ import {BriefcaseBusiness, CalendarDays, Check, Mail, RotateCcw} from '../compon
 import './hero-scene.css';
 
 // Keep pointer and timeline state local to the illustration.
-function useHeroMotion(root, viewport, space) {
+function useHeroMotion(root, viewport, space, light) {
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -16,18 +16,26 @@ function useHeroMotion(root, viewport, space) {
     let started = false;
     let frame = 0;
     let lastTime = 0;
+    let pointer = null;
     const position = {x: 0, y: 0};
     const target = {x: 0, y: 0};
     const velocity = {x: 0, y: 0};
 
     function paint() {
-      space.current?.style.setProperty('--tilt-x', `${position.x.toFixed(3)}deg`);
-      space.current?.style.setProperty('--tilt-y', `${position.y.toFixed(3)}deg`);
-      space.current?.style.setProperty('--light-x', `${(50 + position.y * 4).toFixed(2)}%`);
-      space.current?.style.setProperty('--light-y', `${(50 - position.x * 5).toFixed(2)}%`);
+      if (!space.current || !light.current) return;
+      space.current.style.transform = `rotateX(${position.x.toFixed(3)}deg) rotateY(${position.y.toFixed(3)}deg)`;
+      light.current.style.transform = `translate3d(${(position.y * 4).toFixed(2)}%, ${(-position.x * 5).toFixed(2)}%, 0)`;
     }
 
     function animate(time) {
+      if (pointer) {
+        const rect = bounds.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (pointer.clientX - rect.left) / rect.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (pointer.clientY - rect.top) / rect.height * 2 - 1));
+        target.x = -y * 6;
+        target.y = x * 9;
+        pointer = null;
+      }
       const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.032) : 1 / 60;
       lastTime = time;
       let moving = false;
@@ -50,6 +58,7 @@ function useHeroMotion(root, viewport, space) {
     }
 
     function reset(immediate = false) {
+      pointer = null;
       target.x = target.y = 0;
       if (immediate) {
         cancelAnimationFrame(frame);
@@ -61,11 +70,7 @@ function useHeroMotion(root, viewport, space) {
 
     function move(event) {
       if (!inView || document.hidden || reduced.matches || !finePointer.matches || event.pointerType === 'touch') return;
-      const rect = bounds.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
-      const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
-      target.x = -y * 6;
-      target.y = x * 9;
+      pointer = event;
       schedule();
     }
 
@@ -108,7 +113,7 @@ function useHeroMotion(root, viewport, space) {
       reduced.removeEventListener('change', preferencesChanged);
       finePointer.removeEventListener('change', preferencesChanged);
     };
-  }, [root, viewport, space]);
+  }, [root, viewport, space, light]);
 
   return {playing, visible, reducedMotion};
 }
@@ -117,9 +122,10 @@ export default function HeroScene() {
   const root = useRef(null);
   const viewport = useRef(null);
   const space = useRef(null);
+  const light = useRef(null);
   const [iteration, setIteration] = useState(0);
   const [complete, setComplete] = useState(false);
-  const {playing, visible, reducedMotion} = useHeroMotion(root, viewport, space);
+  const {playing, visible, reducedMotion} = useHeroMotion(root, viewport, space, light);
 
   return <figure ref={root} className="lp-hero-art lp-hero-journey lp-hero-journey--v2" data-playing={playing} data-visible={visible} data-complete={complete || reducedMotion}>
     <p className="sr-only">Demonstração do Sigo: vagas, mensagens e datas se juntam em um quadro de candidaturas. Uma oportunidade avança até a entrevista e se transforma em um lembrete para amanhã, às 14h.</p>
@@ -141,7 +147,7 @@ export default function HeroScene() {
         <div className="lp-journey-fragment lp-journey-fragment--date"><span className="lp-journey-fragment-icon"><CalendarDays size={20}/></span><strong>Uma data</strong></div>
 
         <div className="lp-journey-flip">
-          <div className="lp-journey-sheet lp-journey-sheet--back"><i/><i/><i/></div>
+          <div className="lp-journey-sheet lp-journey-sheet--back"><div ref={light} className="lp-journey-sheet-light"/><i/><i/><i/></div>
           <div className="lp-journey-sheet lp-journey-sheet--middle"><i/><i/><i/></div>
           <div className="lp-journey-flipper">
             <div className="lp-journey-back lp-journey-face">

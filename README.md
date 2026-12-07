@@ -53,6 +53,7 @@ O arquivo `vercel.json` configura o retorno ao `index.html` ao acessar diretamen
 | `/historico` | Processos encerrados e reabertura |
 | `/perfil` | Perfil, preferências e restauração dos exemplos |
 | `/sobre` | Pesquisa, persona, mapa de empatia e mapa navegável das telas |
+| `/evolucao` | Apresentação da evolução do elo ao sigo, com capturas das versões e navegação pelas setas do teclado |
 
 Fluxo sugerido: buscar uma vaga → consultar os detalhes → abrir o anúncio externo → voltar e marcar **Já me inscrevi** → acompanhar a candidatura → atualizar a etapa → adicionar um compromisso → consultar a agenda.
 
@@ -74,6 +75,8 @@ Verificação automatizada: `npm test` cobre busca, habilitação de fontes, imp
 - As candidaturas e contatos iniciais são fictícios. A busca de oportunidades contém links externos reais, com resumos de curadoria.
 - Candidaturas, agenda, perfil, fontes importadas e preferências de busca persistem no `localStorage` deste navegador.
 - Login, cadastro e recuperação são simulados. Senhas não são armazenadas ou transmitidas.
+- Em **Perfil e preferências**, escolha o tema claro ou escuro. A escolha vale para todas as telas e fica salva neste navegador.
+- **Sair da conta** encerra a sessão demonstrativa nas abas abertas e volta à tela de entrada. As candidaturas, os compromissos e as preferências continuam disponíveis ao entrar novamente.
 - Não existem coleta automática de vagas, sincronização de inscrições com plataformas de emprego, autenticação real ou envio de e-mails/notificações.
 - A preferência de lembretes controla o destaque interno e sua janela de antecedência.
 - A opção **Restaurar demonstração** em Perfil substitui os registros locais pelos exemplos iniciais e restaura as fontes, removendo pacotes importados, após confirmação.
@@ -82,6 +85,6 @@ Verificação automatizada: `npm test` cobre busca, habilitação de fontes, imp
 
 ## Contexto acadêmico
 
-Equipe Fluxo Noturno · Samuel Gomes Araújo · 4º Período B · Professor José Neto.
+Equipe Fluxo Noturno · Samuel Gomes Araújo e Kaio Cesar · 4º Período B · Professor José Neto.
 
 A síntese apresentada se baseia em três entrevistas qualitativas. A persona Lucas Almeida é fictícia. Os achados orientam as hipóteses do protótipo e não constituem resultados estatísticos ou validação da solução.

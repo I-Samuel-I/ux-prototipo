@@ -25,6 +25,24 @@ test('telas de entrada e painel oferecem acesso à busca',()=>{
   assert.match(render('/'),/href="\/vagas"/);
   assert.match(render('/painel'),/Buscar vagas/);
 });
+test('o perfil apresenta o tema salvo e a ação de sair',()=>{
+  for(const theme of ['light','dark']){
+    const html=render('/perfil',{'sigo-theme-v1':theme});
+    assert.match(html,/Tema da interface/);
+    assert.match(html,new RegExp('checked="" value="'+theme+'"'));
+    assert.match(html,/>Sair da conta<\/button>/);
+  }
+});
+test('ao sair, rotas pessoais mostram a entrada e a pesquisa continua pública',()=>{
+  const saved={'sigo-session-v1':'signed-out'};
+  for(const route of ['/perfil','/painel','/agenda','/candidaturas/orbita','/primeiros-passos']){
+    const html=render(route,saved);
+    assert.match(html,/Entrar no sigo/);
+    assert.doesNotMatch(html,/sidebar-user/);
+  }
+  assert.match(render('/sobre',saved),/Equipe Fluxo Noturno/);
+  assert.doesNotMatch(render('/sobre',saved),/sidebar-user/);
+});
 test('a busca apresenta links externos, detalhes e inscrição sem expor fontes não aceitas',()=>{
   const html=render('/vagas');
   assert.match(html,/5 oportunidades encontradas/);

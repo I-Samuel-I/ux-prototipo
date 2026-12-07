@@ -2,7 +2,6 @@ import {useEffect} from 'react';
 
 const clamp = value => Math.max(0, Math.min(1, value));
 
-// Read the rendered scroll position. Measure first and then paint in one frame.
 export default function useLandingMotion(rootRef, setActiveStep) {
   useEffect(() => {
     const root = rootRef.current;
@@ -11,33 +10,48 @@ export default function useLandingMotion(rootRef, setActiveStep) {
     const steps = [...root.querySelectorAll('.lp-story-step')];
     const flowStage = root.querySelector('.lp-flow-sticky');
     const storyVisual = root.querySelector('.lp-story-visual');
+    const readingBar = root.querySelector('.lp-reading-progress > span');
+    const storyCanvas = root.querySelector('.lp-story-canvas');
+    const storySteps = root.querySelector('.lp-story-steps');
     const values = new WeakMap();
+    let metrics;
     let frame = 0;
     let cancelled = false;
     let activeStep = -1;
 
     function paint(node, name, value) {
-      if (!node) return;
-      let previous = values.get(node);
-      if (!previous) { previous = new Map(); values.set(node, previous); }
       const next = Number(value.toFixed(4));
-      if (previous.get(name) !== next) {
+      if (values.get(node) !== next) {
         node.style.setProperty(name, next);
-        previous.set(name, next);
+        values.set(node, next);
       }
+    }
+
+    // Cache document coordinates so scrolling only needs the current scroll position.
+    function measure(scrollY) {
+      const height = window.innerHeight;
+      const bounds = Object.fromEntries(Object.entries(sections).map(([name, node]) => {
+        const rect = node.getBoundingClientRect();
+        return [name, {top: rect.top + scrollY, height: rect.height}];
+      }));
+      const centers = steps.map(node => {
+        const rect = node.getBoundingClientRect();
+        return rect.top + scrollY + rect.height * .5;
+      });
+      const flowHeight = flowStage.offsetHeight;
+      const visualHeight = storyVisual.offsetHeight;
+      const scrollRange = Math.max(1, document.documentElement.scrollHeight - height);
+      const stepAnchor = window.innerWidth <= 680 ? Math.min(height - 70, visualHeight + (height - visualHeight) * .55) : height * .53;
+      return {height, bounds, centers, flowHeight, scrollRange, stepAnchor};
     }
 
     function update() {
       frame = 0;
       if (cancelled || document.hidden) return;
-      const height = window.innerHeight;
-      const mobile = window.innerWidth <= 680;
-      const bounds = Object.fromEntries(Object.entries(sections).map(([name, node]) => [name, node.getBoundingClientRect()]));
-      const centers = steps.map(node => { const rect = node.getBoundingClientRect(); return rect.top + rect.height * .5; });
-      const flowHeight = flowStage?.getBoundingClientRect().height || height * .76;
-      const visualHeight = storyVisual?.getBoundingClientRect().height || 330;
-      const scrollRange = Math.max(1, document.documentElement.scrollHeight - height);
-      const target = mobile ? Math.min(height - 70, visualHeight + (height - visualHeight) * .55) : height * .53;
+      const scrollY = window.scrollY;
+      metrics ??= measure(scrollY);
+      const {height, bounds, centers, flowHeight, scrollRange, stepAnchor} = metrics;
+      const target = scrollY + stepAnchor;
       let phase = 0;
       for (let index = 0; index < centers.length - 1; index++) {
         if (target >= centers[index]) phase = index + clamp((target - centers[index]) / Math.max(1, centers[index + 1] - centers[index]));
@@ -45,27 +59,29 @@ export default function useLandingMotion(rootRef, setActiveStep) {
       const nextStep = Math.round(phase);
       if (nextStep !== activeStep) { activeStep = nextStep; setActiveStep(nextStep); }
 
-      const progress = name => {
-        const rect = bounds[name];
-        return rect ? clamp((height * .75 - rect.top) / Math.max(height * .5, rect.height - height * .25)) : 0;
-      };
-      const flow = bounds.flow ? clamp(((height - flowHeight) / 2 - bounds.flow.top) / Math.max(1, bounds.flow.height - flowHeight)) : 0;
-      paint(root, '--reading-progress', clamp(window.scrollY / scrollRange));
+      const progress = ({top, height: sectionHeight}) => clamp((scrollY + height * .75 - top) / Math.max(height * .5, sectionHeight - height * .25));
+      const flow = clamp((scrollY + (height - flowHeight) / 2 - bounds.flow.top) / Math.max(1, bounds.flow.height - flowHeight));
+      paint(readingBar, '--reading-progress', clamp(scrollY / scrollRange));
       paint(sections.flow, '--flow-progress', reduced.matches ? 1 : flow);
-      paint(sections.story, '--story-progress', phase / 2);
-      paint(sections.story, '--story-lean', reduced.matches ? 0 : Math.sin((phase - nextStep) * Math.PI) * -5);
-      paint(sections.people, '--people-progress', reduced.matches ? 1 : progress('people'));
-      paint(sections.research, '--research-progress', reduced.matches ? 1 : progress('research'));
-      paint(sections.final, '--final-progress', reduced.matches ? 1 : progress('final'));
+      paint(storySteps, '--story-progress', phase / 2);
+      paint(storyCanvas, '--story-lean', reduced.matches ? 0 : Math.sin((phase - nextStep) * Math.PI) * -5);
+      paint(sections.people, '--people-progress', reduced.matches ? 1 : progress(bounds.people));
+      paint(sections.research, '--research-progress', reduced.matches ? 1 : progress(bounds.research));
+      paint(sections.final, '--final-progress', reduced.matches ? 1 : progress(bounds.final));
     }
 
     function schedule() {
       if (!frame && !cancelled && !document.hidden) frame = requestAnimationFrame(update);
     }
 
+    function invalidate() {
+      metrics = null;
+      schedule();
+    }
+
     function preferencesChanged() {
       root.dataset.motion = reduced.matches ? 'reduced' : 'on';
-      schedule();
+      invalidate();
     }
 
     const reveal = new IntersectionObserver(entries => {
@@ -74,13 +90,13 @@ export default function useLandingMotion(rootRef, setActiveStep) {
       });
     }, {threshold: .12, rootMargin: '0px 0px -5% 0px'});
     root.querySelectorAll('[data-reveal]').forEach(node => reveal.observe(node));
-    const resize = new ResizeObserver(schedule);
-    resize.observe(root);
+    const resize = new ResizeObserver(invalidate);
+    [root, ...Object.values(sections), flowStage, storyVisual, ...steps].forEach(node => resize.observe(node));
     window.addEventListener('scroll', schedule, {passive: true});
-    window.addEventListener('resize', schedule, {passive: true});
-    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('resize', invalidate, {passive: true});
+    document.addEventListener('visibilitychange', invalidate);
     reduced.addEventListener('change', preferencesChanged);
-    document.fonts.ready.then(() => { if (!cancelled) schedule(); });
+    document.fonts.ready.then(invalidate);
     preferencesChanged();
 
     return () => {
@@ -89,8 +105,8 @@ export default function useLandingMotion(rootRef, setActiveStep) {
       reveal.disconnect();
       resize.disconnect();
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      document.removeEventListener('visibilitychange', schedule);
+      window.removeEventListener('resize', invalidate);
+      document.removeEventListener('visibilitychange', invalidate);
       reduced.removeEventListener('change', preferencesChanged);
       delete root.dataset.motion;
     };

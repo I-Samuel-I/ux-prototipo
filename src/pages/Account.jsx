@@ -18,7 +18,7 @@ const copy = {
 };
 
 export default function Account({ mode = 'login' }) {
-  const { navigate, setProfile, notify } = useApp();
+  const { navigate, setProfile, notify, startSession } = useApp();
   const [showPassword, setShowPassword] = useState(false);
   const [recoverySent, setRecoverySent] = useState(false);
   const [selected, setSelected] = useState(['organizar']);
@@ -39,6 +39,7 @@ export default function Account({ mode = 'login' }) {
       setRecoverySent(true);
       return;
     }
+    startSession();
     setProfile((current) => ({ ...current, ...(name.trim() ? { name: name.trim() } : {}), email: email.trim() }));
     if (mode === 'register') {
       notify('Perfil demonstrativo criado. Vamos deixar o sigo com a sua cara?');
@@ -52,6 +53,11 @@ export default function Account({ mode = 'login' }) {
   function finishOnboarding() {
     setProfile((current) => ({ ...current, focus: goals.filter(goal => selected.includes(goal.id)).map(goal => goal.title).join('; ') || 'Encontrar minha próxima oportunidade' }));
     notify('Tudo pronto para o seu próximo passo.');
+    navigate('/painel');
+  }
+
+  function exploreDemo() {
+    startSession();
     navigate('/painel');
   }
 
@@ -103,7 +109,7 @@ export default function Account({ mode = 'login' }) {
               <p>Em uma conta real, você receberia um link de recuperação em <strong>{email}</strong>.</p>
               <p>Este é um protótipo: nenhum e-mail foi enviado e nenhuma senha foi alterada.</p>
               <Link className="ac-primary" to="/entrar">Voltar para entrar</Link>
-              <Link className="ac-secondary" to="/painel">Explorar demonstração</Link>
+              <button type="button" className="ac-secondary" onClick={exploreDemo}>Explorar demonstração</button>
             </div>
           ) : (
             <form className="ac-form" onSubmit={submit}>
@@ -117,7 +123,7 @@ export default function Account({ mode = 'login' }) {
               )}
               {mode === 'register' && <label className="ac-consent"><input type="checkbox" required /><span>Entendi que este é um protótipo e que meus dados ficam somente neste navegador.</span></label>}
               <button className="ac-primary" type="submit">{mode === 'register' ? 'Criar meu perfil' : mode === 'forgot' ? 'Simular recuperação' : 'Entrar no sigo'}</button>
-              {mode !== 'forgot' && <><div className="ac-divider"><span />ou comece por aqui<span /></div><Link to="/painel" className="ac-secondary"><Compass size={18} /> Explorar demonstração</Link></>}
+              {mode !== 'forgot' && <><div className="ac-divider"><span />ou comece por aqui<span /></div><button type="button" className="ac-secondary" onClick={exploreDemo}><Compass size={18} /> Explorar demonstração</button></>}
               <p className="ac-switch">{mode === 'register' ? <>Já tem um perfil? <Link to="/entrar">Entre aqui</Link></> : mode === 'forgot' ? <Link to="/entrar">Voltar para entrar</Link> : <>Primeira vez por aqui? <Link to="/cadastro">Crie seu perfil</Link></>}</p>
             </form>
           )}

@@ -28,14 +28,12 @@
 .lp-flow-line > span { display: block; height: 100%; background: #dfff94; transform-origin: left; transform: scaleX(var(--flow-progress,1)); }
 .lp-motion-landing[data-motion='on'] .lp-flow-section { min-height: 280svh; }
 .lp-motion-landing[data-motion='on'] .lp-flow-sticky { position: sticky; top: 12svh; height: 76svh; min-height: 460px; }
-.lp-motion-landing[data-motion='on'] .lp-flow-sources { display: block; opacity: clamp(0, calc(1.7 - var(--flow-progress,0) * 2.8), 1); transition: opacity .45s ease; }
-.lp-motion-landing[data-motion='on'] .lp-flow-sources > span { transition: transform .45s cubic-bezier(.2,.7,.25,1); }
+.lp-motion-landing[data-motion='on'] .lp-flow-sources { display: block; opacity: clamp(0, calc(1.7 - var(--flow-progress,0) * 2.8), 1); }
 .lp-motion-landing[data-motion='on'] .lp-flow-message {
   /* Finish the reveal early enough to hold the message before the section exits. */
   --flow-message-progress: clamp(0, calc((var(--flow-progress,0) - .08) * 1.5), 1);
   opacity: clamp(0, calc(var(--flow-message-progress) * 3.6 - .65), 1);
   transform: translate(-50%, calc(-34% - var(--flow-message-progress) * 16%)) scale(calc(.9 + var(--flow-message-progress) * .1));
-  transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.25,1);
 }
 
 /* The product remains pinned while its three panels turn with the story. */

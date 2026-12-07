@@ -73,7 +73,7 @@ test('o pacote de exemplo pode ser importado, persistido e encontrado apenas com
   const restored=JSON.parse(JSON.stringify(source));
   assert.equal(isSourcePackage(restored),true);
   const sources=[...JOB_SOURCES,restored],opportunities=[...OPPORTUNITIES,...restored.opportunities];
-  assert.equal(filterOpportunities(opportuniti  es,sources,DEFAULT_DISCOVERY,{sourceId:source.id}).length,0);
+  assert.equal(filterOpportunities(opportunities,sources,DEFAULT_DISCOVERY,{sourceId:source.id}).length,0);
   assert.equal(filterOpportunities(opportunities,sources,community,{sourceId:source.id}).length,1);
   assert.equal(restored.opportunities[0].sourceId,source.id);
 });
